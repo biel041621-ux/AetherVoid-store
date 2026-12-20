@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101015">
+<title>AetherVoid | Christmas Store</title>
+<style>
+:root{--bg:#0b0b10;--panel:#15151e;--panel2:#1d1b27;--red:#c83b4b;--green:#2f9b69;--gold:#e7c879;--muted:#aaa7b5;--white:#f8f6fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#34203b 0%,#111018 48%,#09090d 100%);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.65;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 80px 120px,#fff 98%,transparent),radial-gradient(2px 2px at 150px 70px,#fff 98%,transparent),radial-gradient(1px 1px at 220px 180px,#fff 98%,transparent);background-size:260px 220px;animation:snow 16s linear infinite}
+@keyframes snow{to{background-position:0 440px}}
+header{position:sticky;top:0;z-index:10;background:#0d0c12eF;border-bottom:1px solid #ffffff14;backdrop-filter:blur(12px)}
+.nav{max-width:1150px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-weight:1000;letter-spacing:2px;font-size:19px}.brand span{color:var(--red)}.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:4px;margin-top:2px}
+nav{display:flex;gap:22px;align-items:center}nav a{color:#d9d5e1;text-decoration:none;font-size:13px}nav a:hover{color:var(--gold)}
+button,.btn{border:0;border-radius:9px;padding:12px 17px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:linear-gradient(120deg,#a9273b,#d64a53);color:white;box-shadow:0 8px 25px #b72c4438}.secondary{background:#ffffff12;color:white;border:1px solid #ffffff24}.cart{background:#26212d;color:white;border:1px solid #ffffff24}
+main{max-width:1150px;margin:auto;padding:0 22px}.hero{min-height:490px;display:grid;place-items:center;text-align:center;position:relative;padding:75px 10px 60px;overflow:hidden}
+.hero:before{content:"";position:absolute;width:520px;height:300px;background:radial-gradient(ellipse,#9b2d4638,transparent 68%);filter:blur(15px)}
+.eyebrow{position:relative;color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:900}.hero h1{position:relative;font-size:clamp(42px,8vw,78px);line-height:.98;margin:18px 0 12px;letter-spacing:-3px;text-shadow:0 8px 40px #000}.hero h1 span{color:#e6c879}.hero p{position:relative;color:#c2bdcb;max-width:570px;line-height:1.7;margin:0 auto 25px}.hero-actions{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.ornament{position:absolute;font-size:64px;opacity:.16;filter:drop-shadow(0 0 15px #e5c477)}.o1{left:8%;top:20%}.o2{right:9%;top:22%}.o3{left:17%;bottom:10%;font-size:42px}.o4{right:17%;bottom:9%;font-size:44px}
+.notice{border:1px solid #e7c87938;background:linear-gradient(90deg,#34221f,#1b1820);padding:13px 17px;border-radius:12px;color:#e9d9b0;font-size:13px;text-align:center;margin:0 auto 55px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:0 0 20px}.section-head h2{margin:0;font-size:26px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:58px}.cat{background:linear-gradient(145deg,#211c29,#121219);border:1px solid #ffffff14;border-radius:14px;padding:21px 15px;text-align:center}.cat .emoji{font-size:30px}.cat h3{margin:10px 0 4px;font-size:15px}.cat p{margin:0;color:var(--muted);font-size:12px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:60px}.product{background:linear-gradient(150deg,#201d29,#121219);border:1px solid #ffffff17;border-radius:15px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-4px);border-color:#e7c87966}.product-art{height:145px;display:grid;place-items:center;font-size:65px;background:radial-gradient(circle at 50% 75%,#a52e433d,transparent 60%),linear-gradient(135deg,#292033,#17141e);position:relative}.tag{position:absolute;top:12px;left:12px;background:#2e8d61;color:#eafff1;font-size:10px;font-weight:900;padding:6px 9px;border-radius:20px}.product-info{padding:17px}.product-info h3{margin:0 0 6px;font-size:17px}.product-info p{margin:0 0 15px;color:var(--muted);font-size:12px;min-height:34px;line-height:1.5}.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.price{font-weight:900;color:var(--gold)}.price small{display:block;color:var(--muted);font-size:10px;font-weight:500;margin-top:3px}.add{padding:9px 12px;background:#a92e42;color:#fff;font-size:12px}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:60px}.info{background:#17151e;border:1px solid #ffffff15;padding:22px;border-radius:14px}.info h3{margin:0 0 8px}.info p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+footer{border-top:1px solid #ffffff14;padding:28px 20px;text-align:center;color:#8e8998;font-size:12px}footer strong{color:#ddd5e7}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#000b;z-index:30;align-items:center;justify-content:center;padding:18px}.modal-backdrop.open{display:flex}.modal{width:min(480px,100%);background:#191721;border:1px solid #ffffff25;border-radius:16px;padding:22px;box-shadow:0 20px 80px #000}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0}.close{background:#ffffff12;color:white;padding:7px 11px}.cart-list{margin:18px 0;display:grid;gap:10px;max-height:250px;overflow:auto}.cart-item{display:flex;justify-content:space-between;gap:10px;color:#ddd;font-size:13px;border-bottom:1px solid #ffffff12;padding-bottom:9px}.total{display:flex;justify-content:space-between;border-top:1px solid #ffffff20;padding-top:13px;font-weight:900}.modal-note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:15px}.empty{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+@media(max-width:760px){nav{display:none}.categories{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:1fr 1fr}.hero{min-height:430px}.info-grid{grid-template-columns:1fr}.o1{left:2%}.o2{right:2%}}
+@media(max-width:480px){.products{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.hero h1{letter-spacing:-2px}.nav{padding:13px 16px}main{padding:0 16px}}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<header><div class="nav">
+  <div class="brand">AETHER<span>VOID</span><small>CHRISTMAS STORE</small></div>
+  <nav><a href="#inicio">Início</a><a href="#categorias">Categorias</a><a href="#produtos">Produtos</a><a href="#suporte">Suporte</a></nav>
+  <button class="cart" onclick="openCart()">🛒 Carrinho <span id="cartCount">0</span></button>
+</div></header>
+<main>
+<section class="hero" id="inicio">
+  <div class="ornament o1">❄</div><div class="ornament o2">🎄</div><div class="ornament o3">✦</div><div class="ornament o4">❄</div>
+  <div><div class="eyebrow">✦ EVENTO ESPECIAL DE NATAL ✦</div>
+  <h1>AETHER<span>VOID</span><br>STORE</h1>
+  <p>O espírito do Natal chegou ao AetherVoid. Encontre ranks, kits e itens especiais para sua aventura no servidor.</p>
+  <div class="hero-actions"><a class="btn primary" href="#produtos">🎁 Explorar loja</a><a class="btn secondary" href="#categorias">Ver categorias</a></div></div>
+</section>
+<div class="notice">❄️ Boas festas! Esta é uma prévia da loja. Os pedidos e pagamentos ainda não estão ativados.</div>
+<section id="categorias">
+  <div class="section-head"><div><h2>Explore a loja</h2><p>Escolha o que combina com sua jornada.</p></div></div>
+  <div class="categories">
+    <div class="cat"><div class="emoji">👑</div><h3>Ranks</h3><p>Vantagens e reconhecimento</p></div>
+    <div class="cat"><div class="emoji">⚔️</div><h3>Kits</h3><p>Pacotes para sua aventura</p></div>
+    <div class="cat"><div class="emoji">💰</div><h3>Dinheiro</h3><p>Moedas do servidor</p></div>
+    <div class="cat"><div class="emoji">🎁</div><h3>Especiais</h3><p>Itens e surpresas</p></div>
+  </div>
+</section>
+<section id="produtos">
+  <div class="section-head"><div><h2>Produtos em destaque</h2><p>Exemplos temporários — preços e benefícios ainda serão definidos.</p></div></div>
+  <div class="products">
+    <article class="product"><div class="product-art">👑<span class="tag">RANK</span></div><div class="product-info"><h3>VIP Natalino</h3><p>Um rank especial para celebrar o evento de Natal.</p><div class="price-row"><div class="price">A definir<small>Pagamento em R$</small></div><button class="add" onclick="addToCart('VIP Natalino','R$ — a definir')">Adicionar</button></div></div></article>
+    <article class="product"><div class="product-art">⚔️<span class="tag">KIT</span></div><div class="product-info"><h3>Kit Aventureiro</h3><p>Um pacote inicial de equipamentos para sua jornada.</p><div class="price-row"><div class="price">A definir<small>Moedas do jogo</small></div><button class="add" onclick="addToCart('Kit Aventureiro','Moedas — a definir')">Adicionar</button></div></div></article>
+    <article class="product"><div class="product-art">💎<span class="tag">ESPECIAL</span></div><div class="product-info"><h3>Pacote de Gemas</h3><p>Pacote demonstrativo de moeda virtual da loja.</p><div class="price-row"><div class="price">A definir<small>Pagamento em R$</small></div><button class="add" onclick="addToCart('Pacote de Gemas','R$ — a definir')">Adicionar</button></div></div></article>
+  </div>
+</section>
+<section class="info-grid" id="suporte">
+  <div class="info"><h3>🎫 Precisa de ajuda?</h3><p>Para dúvidas sobre compras, entregas ou sua conta, fale com a equipe do AetherVoid pelo canal oficial de suporte no Discord.</p></div>
+  <div class="info"><h3>🔒 Compras seguras</h3><p>Os pagamentos reais só deverão ser habilitados depois da configuração de um provedor confiável, regras claras e autorização de um responsável.</p></div>
+</section>
+</main>
+<footer><strong>AETHERVOID</strong> · Christmas Store<br><span>Site demonstrativo — não realiza cobranças nem entrega itens.</span></footer>
+<div class="modal-backdrop" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="modal">
+  <div class="modal-head"><h2>🛒 Seu carrinho</h2><button class="close" onclick="closeCart()">✕</button></div>
+  <div class="cart-list" id="cartList"><div class="empty">Seu carrinho está vazio.</div></div>
+  <div class="total"><span>Subtotal</span><span id="cartTotal">A definir</span></div>
+  <p class="modal-note">Esta prévia não processa pagamentos. Quando a loja oficial estiver pronta, o checkout será conectado a um sistema seguro e a entrega dos itens será configurada no servidor.</p>
+  <button class="btn primary" style="width:100%;margin-top:12px" onclick="alert('O checkout ainda será configurado. Nenhuma cobrança foi realizada.')">Continuar (prévia)</button>
+</div></div>
+<script>
+const cart=[];
+function addToCart(name,price){cart.push({name,price});document.getElementById('cartCount').textContent=cart.length;renderCart();openCart()}
+function renderCart(){const el=document.getElementById('cartList');if(!cart.length){el.innerHTML='<div class="empty">Seu carrinho está vazio.</div>';document.getElementById('cartTotal').textContent='A definir';return}el.innerHTML=cart.map((item,i)=>`<div class="cart-item"><span>${item.name}<br><small>${item.price}</small></span><button class="close" onclick="removeItem(${i})">Remover</button></div>`).join('');document.getElementById('cartTotal').textContent='A definir'}
+function removeItem(i){cart.splice(i,1);document.getElementById('cartCount').textContent=cart.length;renderCart()}
+function openCart(){document.getElementById('cartModal').classList.add('open')}
+function closeCart(){document.getElementById('cartModal').classList.remove('open')}
+</script>
+</body></html>
